@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}登录 · 内部聊天室{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<main class="login-shell">
+  <section class="login-card">
+    <div class="brand-mark">R</div>
+    <h1>内部聊天室</h1>
+    <p class="subtitle">昵称即身份 · 50 人以内 · Redis 实时 + MySQL 持久</p>
+    <form id="login-form" autocomplete="off">
+      <label for="nickname">昵称</label>
+      <input id="nickname" name="nickname" type="text" maxlength="{{ max_nickname }}"
+             placeholder="1-{{ max_nickname }} 个字符，例如：小林" autofocus>
+      <button type="submit" id="login-btn">进入聊天室</button>
+      <p id="login-error" class="form-error" role="alert"></p>
+    </form>
+    <ul class="login-notes">
+      <li>同名昵称同一时间只允许一个活跃会话</li>
+      <li>30 分钟无操作会自动退出</li>
+      <li>120 秒内不能重复发送相同内容</li>
+      <li>最近 200 条消息驻留内存，更早消息从 MySQL 翻查</li>
+    </ul>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='login.js') }}"></script>
+{% endblock %}

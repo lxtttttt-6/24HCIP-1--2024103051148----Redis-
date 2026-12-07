@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · 内部聊天室{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<main class="login-shell">
+  <section class="login-card compact">
+    <div class="brand-mark">!</div>
+    <h1>{{ code }}</h1>
+    <p class="subtitle">{{ message }}</p>
+    <a class="primary-btn link-btn" href="{{ url_for('pages.index') }}">返回首页</a>
+  </section>
+</main>
+{% endblock %}
