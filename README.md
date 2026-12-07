@@ -107,7 +107,7 @@ python -m venv .venv
 
 ### 2. 准备 Redis 5
 
-本机 Redis 需开启 AOF 并限制内存，示例 `redis-local.conf`：
+本机 Redis 需开启 AOF 并限制内存，仓库已提供示例 [redis-local.conf](redis-local.conf)：
 
 ```conf
 port 6379
