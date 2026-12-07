@@ -5,7 +5,7 @@
 
 一个 50 人以内的小型内部聊天室：**Flask 分层单体 + Redis 实时热区 + MySQL 8 权威持久层**。Redis 负责最近 200 条热消息、会话令牌、在线状态、120 秒重复内容限流与待归档队列；MySQL 负责账号唯一性、历史消息与登录登出审计。
 
-GitHub 仓库：`https://github.com/lxttttt-6/24HCIP-1--2024103051148----Redis-`
+GitHub 仓库：`https://github.com/lxtttttt-6/24HCIP-1--2024103051148----Redis-`
 
 ![聊天室](docs/screenshots/02-chat-room.png)
 
