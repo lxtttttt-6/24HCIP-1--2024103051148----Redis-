@@ -1,0 +1,13 @@
+{
+  "phase": "down",
+  "login_status": 200,
+  "login_degraded": true,
+  "status_mysql": false,
+  "banner": "MySQL 暂不可用：消息已暂存 Redis，恢复后自动归档；历史消息暂不可查",
+  "send_status": 201,
+  "send_ok": true,
+  "history_status": 503,
+  "history_message": "历史消息服务暂不可用（MySQL 降级中），实时聊天不受影响",
+  "online_count": 1,
+  "content": "MySQL 降级演示消息 acf026fe"
+}

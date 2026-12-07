@@ -1,0 +1,208 @@
+{
+  "base": "http://127.0.0.1:5000",
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "F1 昵称登录与长度校验",
+      "ok": true,
+      "detail": {
+        "invalid_status": [
+          400,
+          400
+        ],
+        "login": 200
+      }
+    },
+    {
+      "name": "F1 并发 10 次登录同一昵称",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          200
+        ]
+      }
+    },
+    {
+      "name": "F2 删除令牌后回到登录页",
+      "ok": true,
+      "detail": {
+        "status": 302,
+        "location": "/login?next=/chat"
+      }
+    },
+    {
+      "name": "F3 消息展示最近 20 条",
+      "ok": true,
+      "detail": {
+        "count": 20,
+        "fields_ok": true
+      }
+    },
+    {
+      "name": "F4 长度限制与 120 秒重复内容拒绝",
+      "ok": true,
+      "detail": {
+        "long": 400,
+        "first": 201,
+        "second": 429,
+        "retry_after": 120
+      }
+    },
+    {
+      "name": "F5 在线人数、登出清理与 10 分钟超时",
+      "ok": true,
+      "detail": {
+        "before": [
+          "会话测试-fcc821",
+          "在线丙-fcc821",
+          "在线乙-fcc821",
+          "在线甲-fcc821",
+          "小林",
+          "并发登录-fcc821"
+        ],
+        "after_logout": [
+          "会话测试-fcc821",
+          "在线丙-fcc821",
+          "在线甲-fcc821",
+          "小林",
+          "并发登录-fcc821"
+        ],
+        "after_timeout": [
+          "会话测试-fcc821",
+          "在线甲-fcc821",
+          "小林",
+          "并发登录-fcc821"
+        ]
+      }
+    },
+    {
+      "name": "F6 历史消息每页 20 条且不重不漏",
+      "ok": true,
+      "detail": {
+        "pages": [
+          20,
+          20,
+          15
+        ],
+        "total": 55,
+        "unique": 55
+      }
+    },
+    {
+      "name": "F7 热窗口不超过 200 条且清空后可回源",
+      "ok": true,
+      "detail": {
+        "hot_len": 200,
+        "hot_after_fallback": 200,
+        "mysql_messages": 355
+      }
+    },
+    {
+      "name": "N1 10 线程 × 10 轮并发登录",
+      "ok": true,
+      "detail": {
+        "ok_rounds": 10,
+        "total_success": 10
+      }
+    },
+    {
+      "name": "N1 并发 10 次发送相同内容",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          201,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    {
+      "name": "N2 发送接口 P95（累计 1000 条后对比）",
+      "ok": true,
+      "detail": {
+        "early_p95_ms": 32.96,
+        "late_p95_ms": 34.56
+      }
+    },
+    {
+      "name": "N3 归档时延（sent_at -> MySQL archived_at）",
+      "ok": true,
+      "detail": {
+        "samples": 200,
+        "p50_ms": 43.0,
+        "p95_ms": 70.0
+      }
+    },
+    {
+      "name": "N4 清空 Redis 后重建并与 MySQL 对账",
+      "ok": true,
+      "detail": {
+        "mysql_accounts": 16,
+        "redis_accounts": 16,
+        "nickname_diff": [],
+        "mysql_hot": 200,
+        "redis_hot": 200,
+        "hot_diff": [],
+        "mysql_messages": 1356,
+        "redis_sent_counter": 1356,
+        "count_diff": 0,
+        "ok": true
+      }
+    },
+    {
+      "name": "N4 对账脚本差异为 0",
+      "ok": true,
+      "detail": {
+        "mysql_accounts": 16,
+        "redis_accounts": 16,
+        "nickname_diff": [],
+        "mysql_hot": 200,
+        "redis_hot": 200,
+        "hot_diff": [],
+        "mysql_messages": 1356,
+        "archive_pending": 0,
+        "archive_processing": 0,
+        "redis_sent_counter": 1356,
+        "count_diff": 0,
+        "ok": true
+      }
+    }
+  ],
+  "metrics": {
+    "concurrent_login_success": 1,
+    "account_rows": 1,
+    "send_p95_early_ms": 32.96,
+    "send_p95_late_ms": 34.56,
+    "archive_p50_ms": 43.0,
+    "archive_p95_ms": 70.0,
+    "rebuild_diff": {
+      "mysql_accounts": 16,
+      "redis_accounts": 16,
+      "nickname_diff": [],
+      "mysql_hot": 200,
+      "redis_hot": 200,
+      "hot_diff": [],
+      "mysql_messages": 1356,
+      "redis_sent_counter": 1356,
+      "count_diff": 0,
+      "ok": true
+    }
+  }
+}
