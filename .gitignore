@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+*.log
+*.rdb
+appendonly.aof
+appendonlydir/
+dump.rdb
+.idea/
+.vscode/
+.pytest_cache/
+docs/screenshots/*.tmp
+TRAE/
+v2rayN/
+指导书.txt
