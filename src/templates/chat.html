@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}聊天室 · {{ nickname }}{% endblock %}
+{% block body_class %}chat-page{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark small">R</span>
+      <div>
+        <strong>内部聊天室</strong>
+        <span class="badge">Redis 热区 + MySQL 冷区</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <span class="current-user">我是 <b>{{ nickname }}</b></span>
+      <a class="ghost-link" href="{{ url_for('pages.history') }}">历史消息</a>
+      <button class="ghost-btn" id="logout-btn" type="button">退出</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main class="chat-layout">
+    <section class="chat-panel">
+      <div class="message-list" id="message-list">
+        <div class="empty-state" id="empty-state">还没有消息，说点什么吧。</div>
+      </div>
+      <form class="composer" id="composer">
+        <textarea id="content" maxlength="{{ max_content }}" rows="2"
+                  placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+        <div class="composer-bar">
+          <span class="counter" id="counter">0/{{ max_content }}</span>
+          <span class="send-hint" id="send-hint"></span>
+          <button class="primary-btn" id="send-btn" type="submit">发送</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>在线用户</span>
+        <b id="online-count">0</b>
+      </div>
+      <ul class="online-list" id="online-list"></ul>
+      <div class="sidebar-note">
+        <p>在线状态由 Redis 维护，10 分钟无活动自动下线。</p>
+        <p>重复内容限制 {{ dup_window }} 秒，单条不超过 {{ max_content }} 字。</p>
+      </div>
+    </aside>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.CHAT_CONFIG = {
+    nickname: {{ nickname|tojson }},
+    maxContent: {{ max_content }},
+    dupWindow: {{ dup_window }}
+  };
+</script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

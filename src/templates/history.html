@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}历史消息 · {{ nickname }}{% endblock %}
+{% block body_class %}history-page{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark small">M</span>
+      <div>
+        <strong>历史消息</strong>
+        <span class="badge">按主键游标分页 · 每页 {{ page_size }} 条</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <span class="current-user">我是 <b>{{ nickname }}</b></span>
+      <a class="ghost-link" href="{{ url_for('pages.chat') }}">返回聊天室</a>
+    </nav>
+  </header>
+
+  <main class="history-shell">
+    <div class="history-meta">
+      <span id="history-status">正在加载……</span>
+    </div>
+    <div class="history-list" id="history-list"></div>
+    <div class="history-actions">
+      <button class="primary-btn" id="load-more" type="button">加载更早的消息</button>
+      <p class="earliest-tip" id="earliest-tip" hidden>已到最早一页，没有更早的消息了。</p>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.HISTORY_CONFIG = {
+    pageSize: {{ page_size }}
+  };
+</script>
+<script src="{{ url_for('static', filename='history.js') }}"></script>
+{% endblock %}
